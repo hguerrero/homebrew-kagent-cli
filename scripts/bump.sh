@@ -10,7 +10,8 @@ tag="${1:-$(gh release view --repo "${REPO}" --json tagName -q .tagName)}"
 tag="v${tag#v}"
 base="https://github.com/${REPO}/releases/download/${tag}"
 
-sha_for() {
+sha_for()
+{
   # The .sha256 asset is "<hash>  core/bin/<name>"; keep only the hash.
   curl -fsSL "${base}/kagent-$1.sha256" | awk '{print $1}'
 }
