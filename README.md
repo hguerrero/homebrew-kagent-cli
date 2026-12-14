@@ -55,9 +55,10 @@ so a formula is the right fit and also covers Linux (Linuxbrew).
 
 `.github/workflows/bump.yml` checks every six hours for a new stable release and
 opens a PR. The PR runs `brew test-bot` (`.github/workflows/tests.yml`), which
-audits the formula and builds a bottle. For those checks to run on a
-bot-created PR, add a `BUMP_TOKEN` repository secret (a PAT); PRs opened with
-the default `GITHUB_TOKEN` do not trigger workflows.
+audits the formula and builds a bottle. The workflow opens the PR with a
+short-lived GitHub App token (`APP_CLIENT_ID` and `APP_PRIVATE_KEY` repository
+secrets), because PRs opened with the default `GITHUB_TOKEN` do not trigger
+workflows.
 
 To bump by hand:
 
