@@ -18,18 +18,23 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       # Pushes and PRs made with the default GITHUB_TOKEN do not trigger other
-      # workflows. Set a BUMP_TOKEN secret (PAT) so the brew test-bot checks run
-      # on the bump PR.
+      # workflows. Mint a short-lived GitHub App token (secrets APP_CLIENT_ID and
+      # APP_PRIVATE_KEY) so the brew test-bot checks run on the bump PR.
+      - uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc # v3.4.0
+        id: app-token
+        with:
+          client-id: ${{ secrets.APP_CLIENT_ID }}
+          private-key: ${{ secrets.APP_PRIVATE_KEY }}
       - uses: actions/checkout@v4
         with:
-          token: ${{ secrets.BUMP_TOKEN || github.token }}
+          token: ${{ steps.app-token.outputs.token }}
       - name: Update formula
         env:
           GH_TOKEN: ${{ github.token }}
         run: scripts/bump.sh "${{ inputs.tag }}"
       - name: Open PR if changed
         env:
-          GH_TOKEN: ${{ secrets.BUMP_TOKEN || github.token }}
+          GH_TOKEN: ${{ steps.app-token.outputs.token }}
         run: |
           if git diff --quiet; then
             echo "Formula already up to date"
@@ -41,5 +46,11 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git checkout -b "$branch"
           git commit -am "kagent-cli ${version}"
-          git push -u origin "$branch"
+          # The bump branch is bot-owned and rebuilt from main on every run, so a
+          # leftover branch from an earlier failed run must not block the push.
+          git push --force -u origin "$branch"
+          if [ -n "$(gh pr list --head "$branch" --state open --json number -q '.[].number')" ]; then
+            echo "PR for ${branch} already open"
+            exit 0
+          fi
           gh pr create --title "kagent-cli ${version}" --body "Automated bump to v${version}." --base main
