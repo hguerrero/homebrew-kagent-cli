@@ -2,6 +2,7 @@
 # Rewrite Formula/kagent-cli.rb for a given kagent release.
 # Usage: scripts/bump.sh [vX.Y.Z]   (defaults to the latest GitHub release)
 set -euo pipefail
+shopt -s inherit_errexit 2>/dev/null || true # bash >= 4.4; absent in macOS system bash
 
 REPO="kagent-dev/kagent"
 FORMULA="$(cd "$(dirname "$0")/.." && pwd)/Formula/kagent-cli.rb"
