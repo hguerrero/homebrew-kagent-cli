@@ -2,8 +2,8 @@ class KagentCli < Formula
   desc "CLI for kagent, the Kubernetes native framework for building AI agents"
   homepage "https://kagent.dev"
   # Default (macOS Apple silicon) source; the blocks below override it per platform.
-  url "https://github.com/kagent-dev/kagent/releases/download/v1.0.1/kagent-darwin-arm64"
-  sha256 "3df94240b78feac0af6ae1b8fe5c452a68daa72ed41ef0c500015ed03ca9e375"
+  url "https://github.com/kagent-dev/kagent/releases/download/v1.0.2/kagent-darwin-arm64"
+  sha256 "01fdea62bde489cd36a8d2b100a8ec7361958718be43f9e2773cf6a818fe47d9"
   license "Apache-2.0"
 
   livecheck do
@@ -13,19 +13,19 @@ class KagentCli < Formula
 
   on_macos do
     on_intel do
-      url "https://github.com/kagent-dev/kagent/releases/download/v1.0.1/kagent-darwin-amd64"
-      sha256 "f0c4650d4b0fb485ef9146bde94027b0170084da848277651f3f956787622c95"
+      url "https://github.com/kagent-dev/kagent/releases/download/v1.0.2/kagent-darwin-amd64"
+      sha256 "5817df641eec5bd4c8792b82fc43bbd30c97c0616e22e1fd793d27cfdefa142a"
     end
   end
 
   on_linux do
     on_intel do
-      url "https://github.com/kagent-dev/kagent/releases/download/v1.0.1/kagent-linux-amd64"
-      sha256 "f188182aaf445e5707ab8d3458f394fa30f875cc1786ec4f12a30b9fa0a8d77f"
+      url "https://github.com/kagent-dev/kagent/releases/download/v1.0.2/kagent-linux-amd64"
+      sha256 "48f647fbb50fe478a8eebf8ad3fb8d16af3f432480e08906144e013c24ae8c2b"
     end
     on_arm do
-      url "https://github.com/kagent-dev/kagent/releases/download/v1.0.1/kagent-linux-arm64"
-      sha256 "a6ec9809094cdab0f3de6f662309f6accfa645cb8d5eec1551469689c73589e5"
+      url "https://github.com/kagent-dev/kagent/releases/download/v1.0.2/kagent-linux-arm64"
+      sha256 "22c85a900d37a4bfb9657ac6517a81d8dd157bb4ce5457ce00cf84b605161af4"
     end
   end
 
